@@ -1,0 +1,136 @@
+import java.util.Scanner;
+public class HorrorGame
+{
+    public static void main(String[] args)
+    {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Who dares enter here?");
+        System.out.println("What do they call you?");
+        String playerName = scanner.nextLine();
+        System.out.println("You shouldn't be here, " + playerName);
+        System.out.println("What is Mother's real name?");
+        String mothersName = scanner.nextLine();
+        System.out.println(mothersName + " was a sweet woman...");
+        System.out.println("Don't say I didn't warn you...");
+
+        int health = 100;
+        int morale = 50;
+        
+        System.out.println("Breakfast smells delicious as ever");
+        System.out.println("You rush downstairs to join your parents in the kitchen");
+        System.out.println("Father is sat at the table, mother faces away from the both of you, tending to the stove");
+        System.out.println("Press 1 to greet your mother or press 2 to greet your father");
+        int userChoice = scanner.nextInt();
+        while(userChoice<1 || userChoice>2)
+        {
+            System.out.println("Nice try, " + playerName + ", but you must follow the rules");
+            System.out.println("Press 1 to greet your mother or 2 to greet your father");
+            userChoice = scanner.nextInt();
+        }
+        if(userChoice==1)
+        {
+            System.out.println("Mother does not answer you, she continues frying the bacon");
+            System.out.println(playerName + ", the quiet rejection kills you inside");
+            morale = morale - 10;
+            System.out.println("morale: " + morale);
+        }
+        else if(userChoice==2)
+        {
+            System.out.println("Father gives you a small, worried smile");
+            System.out.println( "You've always loved your father's smile, " + playerName);
+            morale = morale +10;
+            System.out.println("morale: " + morale);
+        }
+        
+        System.out.println("As you take a seat next to Father, you realise that you are thirsty. Juice sounds good");
+        System.out.println("Enter 1 to ask Father for juice or enter 2 to ask Mother");
+        int userChoice1 = scanner.nextInt();
+        while(userChoice1<1 || userChoice1>2)
+        {
+            System.out.println("Don't be shy, " + playerName + ", choose a parent to fetch you juice");
+            System.out.println("Enter 1 to ask Father for juice or enter 2 to ask Mother");
+            userChoice1 = scanner.nextInt();
+        }
+        if(userChoice1 == 1)
+        {
+            System.out.println("Father nods, then rises from his seat");
+            System.out.println("Mother slams her spatula hard on the counter");
+            System.out.println("Father jumps, then quickly sits back down");
+            morale = morale -10;
+            System.out.println("You feel terrible for father");
+            System.out.println("morale:" + morale);
+            System.out.println("What will you do, " +playerName + "? Enter 1 to defend Father or enter 2 to tell Father to defend himself");
+            int userChoice2 = scanner.nextInt();
+            while(userChoice2 < 1 || userChoice2 > 2)
+            {
+                System.out.println("Ah ah ah, that was not a valid option");
+                System.out.println("What will you do, " +playerName + "? Enter 1 to defend Father or enter 2 to tell Father to defend himself");
+                userChoice2 = scanner.nextInt();
+            }
+            if(userChoice2 == 1)
+            {
+                System.out.println("You tell Mother that she is acting like a real meanie");
+                System.out.println("Mother's head twists 180 degrees to stare at you directly");
+                System.out.println("Mother: " + playerName + " that is no way to speak to your mother, apologise at once");
+                System.out.println("Enter 1 to refuse or enter 2 to apologise");
+                int userChoice3 = scanner.nextInt();
+                while(userChoice3 < 1 || userChoice3 > 2 )
+                {
+                    System.out.println("Mother is waiting for a valid reply");
+                    System.out.println("Enter 1 to double down or enter 2 to apologise");
+                    userChoice3 = scanner.nextInt();
+                }
+                if(userChoice3 == 1)
+                {
+                    System.out.println("You tell Mother that she is acting crazy");
+                    System.out.println("Mother smiles, revealing razor sharp teeth");
+                    System.out.println("Mother lunges at you");
+                    health = health - 100;
+                    System.out.println("GAME OVER. Health= " + health);
+                }
+                else if(userChoice3 == 2)
+                {
+                    System.out.println("You apologise quickly");
+                    System.out.println("Mother: Get out of my sight, you do not want me to catch you");
+                    System.out.println("RUN");
+                }
+            else if(userChoice2==2)
+                {
+                    System.out.println("You tell Father to stop being such a wuss, he nods slowly");
+                    System.out.println("Father: " + mothersName + ", I don't know what has gotten into you but this is unacceptable-");
+                    System.out.println("Before Father can finish his sentence, Mother lunges and swallows him whole");
+                    morale = morale - 30;
+                    System.out.println("Morale: " + morale);
+                    System.out.println("RUN");
+                }
+            }
+        else if(userChoice1 == 2)
+        {
+            System.out.println("You quietly ask Mother for cup of orange juice");
+            System.out.println("Come and fetch it yourself");
+            System.out.println("You nervously walk toward the fridge and open the door");
+            System.out.println("Out of nowhere, Mother slams the door shut on your arm. You writhe in pain");
+            System.out.println("What now? Enter 1 to ask father for help or enter 2 to RUN");
+            int userChoice4 = scanner.nextInt();
+            while(userChoice4 <1 || userChoice4 > 2)
+            {
+                System.out.println("You must select a valid option, your life depends on it");
+                System.out.println("What now? Enter 1 to ask father for help or enter 2 to RUN");
+                userChoice4 = scanner.nextInt();
+            }
+            if(userChoice4 == 1)
+            {
+                System.out.println("You scream for Father to help you");
+                System.out.println("Father stays silent in his seat, petrified");
+                System.out.println("Mother lunges towards you and breaks your neck");
+                System.out.println("GAME OVER");
+            }
+            else if(userChoice4 == 2)
+            {
+                System.out.println("You scream and run out of the kitchen");
+            }
+        }
+        
+    }
+}
+     

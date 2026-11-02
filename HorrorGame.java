@@ -1,22 +1,46 @@
 import java.util.Scanner;
 public class HorrorGame
 {
+    static Scanner scanner = new Scanner(System.in);
+    static String playerName;
+    static String mothersName;
+    static int health = 100;
+    static int morale = 50;
+    static boolean alive = true;
     public static void main(String[] args)
     {
-        Scanner scanner = new Scanner(System.in);
+
+        introduction();
+
+        if(alive == true)
+        {
+            breakfast();
+        }
+        if(alive == true)
+        {
+            juice();
+        }
+        
+    }   
+    public static void introduction()
+    {
+
         System.out.println("Who dares enter here?");
         System.out.println("What do they call you?");
-        String playerName = scanner.nextLine();
+        playerName = scanner.nextLine();
+
         System.out.println("You shouldn't be here, " + playerName);
+        
         System.out.println("What is Mother's real name?");
-        String mothersName = scanner.nextLine();
+        mothersName = scanner.nextLine();
+        
         System.out.println(mothersName + " was a sweet woman...");
         System.out.println("Don't say I didn't warn you...");
 
-        int health = 100;
-        int morale = 50;
-        
-        System.out.println("Breakfast smells delicious as ever");
+    }
+    public static void breakfast()
+    {
+         System.out.println("Breakfast smells delicious as ever");
         System.out.println("You rush downstairs to join your parents in the kitchen");
         System.out.println("Father is sat at the table, mother faces away from the both of you, tending to the stove");
         System.out.println("Press 1 to greet your mother or press 2 to greet your father");
@@ -37,11 +61,13 @@ public class HorrorGame
         else if(userChoice==2)
         {
             System.out.println("Father gives you a small, worried smile");
-            System.out.println( "You've always loved your father's smile, " + playerName);
+            System.out.println( "You've always loved Father's smile, " + playerName);
             morale = morale +10;
             System.out.println("morale: " + morale);
         }
-        
+    }
+    public static void juice()
+    {
         System.out.println("As you take a seat next to Father, you realise that you are thirsty. Juice sounds good");
         System.out.println("Enter 1 to ask Father for juice or enter 2 to ask Mother");
         int userChoice1 = scanner.nextInt();
@@ -85,8 +111,8 @@ public class HorrorGame
                     System.out.println("You tell Mother that she is acting crazy");
                     System.out.println("Mother smiles, revealing razor sharp teeth");
                     System.out.println("Mother lunges at you");
-                    health = health - 100;
-                    System.out.println("GAME OVER. Health= " + health);
+                    health = 0;
+                    death();
                 }
                 else if(userChoice3 == 2)
                 {
@@ -94,6 +120,7 @@ public class HorrorGame
                     System.out.println("Mother: Get out of my sight, you do not want me to catch you");
                     System.out.println("RUN");
                 }
+            }
             else if(userChoice2==2)
                 {
                     System.out.println("You tell Father to stop being such a wuss, he nods slowly");
@@ -107,7 +134,7 @@ public class HorrorGame
         else if(userChoice1 == 2)
         {
             System.out.println("You quietly ask Mother for cup of orange juice");
-            System.out.println("Come and fetch it yourself");
+            System.out.println("Mother: Come and fetch it yourself, " + playerName);
             System.out.println("You nervously walk toward the fridge and open the door");
             System.out.println("Out of nowhere, Mother slams the door shut on your arm. You writhe in pain");
             System.out.println("What now? Enter 1 to ask father for help or enter 2 to RUN");
@@ -123,14 +150,26 @@ public class HorrorGame
                 System.out.println("You scream for Father to help you");
                 System.out.println("Father stays silent in his seat, petrified");
                 System.out.println("Mother lunges towards you and breaks your neck");
-                System.out.println("GAME OVER");
+                health = 0;
+                death();
             }
             else if(userChoice4 == 2)
             {
                 System.out.println("You scream and run out of the kitchen");
             }
         }
-        
+    }
+    public static void death()
+    {
+        if(health <=0)
+        {
+            System.out.println(playerName + ", stay with me...");
+            System.out.println("GAME OVER");
+            alive = false;
+        }
+    }
+
+}
     }
 }
      

@@ -62,10 +62,12 @@ public class HorrorGame
         }
         if(userChoice==1)
         {
-            System.out.println("Mother does not answer you, she continues frying the bacon");
-            System.out.println("Sorry, " + playerName + ", but the quiet rejection kills you inside");
+            System.out.println("Mother throws a kitchen knife at you, giving you a nasty gash on your arm");
+            System.out.println("Mother: Sorry, " + playerName + ", the knife slipped from my hands... HAHAHAHHAHAHA");
+            health -= bigChange;
             morale -= smallChange;
-            System.out.println("morale -10: " + morale);
+            System.out.println("Morale -10: " + morale);
+            System.out.println("Health -25: " + health);
         }
         else if(userChoice==2)
         {
@@ -78,7 +80,7 @@ public class HorrorGame
     public static void juice()
     {
         System.out.println("As you take a seat next to Father, you realise that you are thirsty. Juice sounds good");
-        System.out.println("Enter 1 to ask Father for juice or enter 2 to ask Mother");
+        System.out.println("Press 1 to ask Father for juice or press 2 to ask Mother");
         int userChoice1 = Integer.parseInt(scanner.nextLine());
         while(userChoice1<1 || userChoice1>2)
         {
@@ -106,7 +108,7 @@ public class HorrorGame
             {
                 System.out.println("You tell Mother that she is acting like a real meanie");
                 System.out.println("Mother's head twists 180 degrees to stare at you directly");
-                System.out.println("Mother: " + playerName + " that is no way to speak to your mother, apologise at once");
+                System.out.println("Mother: " + playerName + ", that is no way to speak to Mother, apologise at once");
                 System.out.println("Enter 1 to refuse or enter 2 to apologise");
                 int userChoice3 = Integer.parseInt(scanner.nextLine());
                 while(userChoice3 < 1 || userChoice3 > 2 )
@@ -121,7 +123,7 @@ public class HorrorGame
                     System.out.println("Mother smiles, revealing razor sharp teeth");
                     System.out.println("Mother lunges at you");
                     health = 0;
-                    death();
+                    if(death()) return;
                 }
                 else if(userChoice3 == 2)
                 {
@@ -149,6 +151,9 @@ public class HorrorGame
             System.out.println("Mother: Come and fetch it yourself, " + playerName);
             System.out.println("You nervously walk toward the fridge and open the door");
             System.out.println("Out of nowhere, Mother slams the door shut on your arm. You writhe in pain");
+            health -= bigChange;
+            System.out.println("OUCH OUCH OUCH! Health -25: " + health);
+            if(death()) return;
             System.out.println("What now? Enter 1 to ask Father for help or enter 2 to FIGHT BACK");
             int userChoice4 = Integer.parseInt(scanner.nextLine());
             while(userChoice4 <1 || userChoice4 > 2)
@@ -165,9 +170,15 @@ public class HorrorGame
                 health = 0;
                 death();
             }
-            else if(userChoice4 == 2)
+            else if(userChoice4 ==2 && morale<50)
             {
-                System.out.println("You scream and writhe in pain!");
+                System.out.println("I'm sorry, " + playerName + ", but you do not have enough morale to fight back!");
+                System.out.println("Mother doesn't hesitate like you did");
+                if(death()) return;
+            }
+            else if(userChoice4 == 2 && morale>50)
+            {
+                System.out.println("You karate chop Mother in the neck! She hisses and ");
                 System.out.println("With your final piece of strength you peel the fridge door open.");
                 System.out.println("JUICE! " + playerName + ", quick! Grab? Yes or No?");
                 String userChoice5 = scanner.nextLine();
@@ -178,9 +189,9 @@ public class HorrorGame
                 }
                 if(userChoice5.equalsIgnoreCase("yes"))
                 {
-                    health += bigChange;
+                    health += superChange;
                     System.out.println("You needed that, " + playerName);
-                    System.out.println("Health +25: " + health);
+                    System.out.println("Health +50: " + health);
                 }
                 else if(userChoice5.equalsIgnoreCase("no"))
                 {
@@ -224,7 +235,7 @@ public class HorrorGame
                     System.out.println("You don't know what hurts more, your arm or losing Father");
                     System.out.println("Health: minus 25 " + health);
                     System.out.println("Morale: " + morale);
-                    death();
+                    if(death()) return;
                 }
                 else if(userChoice7 == 2)
                 {
@@ -239,13 +250,14 @@ public class HorrorGame
             System.out.println(demons[1] + ": Aha, got you! You can't escape the Great " + demons[1] + "!");
             health -= smallChange;
             System.out.println("Ouch! Health -10: " + health);
+            if(death()) return;
             System.out.println(" He's got you " + playerName + " Should you TICKLE him or DISTRACT him? Type it out");
             String userChoice8 = scanner.nextLine();
             while(!userChoice8.equalsIgnoreCase("tickle") && !userChoice8.equalsIgnoreCase("distract"))
             {
                 System.out.println(demons[1] + " is licking his lips, watching you hungrily... Make a choice, " + playerName);
                 System.out.println("Enter TICKLE or DISTRACT to proceed");
-                userChoice8 = scabber.nextLine();
+                userChoice8 = scanner.nextLine();
             }
             if(userChoice8.equalsIgnoreCase("tickle"))
             {
@@ -257,12 +269,12 @@ public class HorrorGame
             else if(userChoice8.equalsIgnoreCase("distract"))
             {
                 System.out.println(playerName + ": Look over there, the person playing this game is about to close the console!");
-                System.out.println("Wait not yet! You didn't even let me finish my evil monologue yet!");
+                System.out.println("Wait, not yet! You didn't even let me finish my evil monologue first!");
                 System.out.println("You take the chance while " + demons[1] + " is distracted and leg it");
                 System.out.println("The exit door is right ahead");
             }
     }
-    public static void death()
+    public static boolean death()
     {
         if(health <=0)
         {
@@ -270,7 +282,9 @@ public class HorrorGame
             System.out.println(playerName + "...?");
             System.out.println("GAME OVER");
             alive = false;
+            return true;
         }
+        return false;
     }
 
 }

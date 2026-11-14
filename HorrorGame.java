@@ -4,10 +4,9 @@ public class HorrorGame
 {
     static Scanner scanner = new Scanner(System.in);
     static String playerName, mothersName;
-    static int health = 50, morale = 50;
-    static boolean alive = true;
+    static int health = 50, morale = 50, hitsTaken =0, juiceChug = 0;
+    static boolean alive = true, juiceCollected = false, fatherAlive = true;
     static final int tinyChange =5, smallChange = 10, bigChange = 25, superChange = 50;
-    static boolean fatherAlive = true;
     static String[] demons = {"Decay Face", "Sir Fluffykins", "The Mimic"};
     public static void main(String[] args)
     {
@@ -33,6 +32,14 @@ public class HorrorGame
         if(alive==true)
         {
             sirFluffykins();
+        }
+        if(alive == true)
+        {
+            decayFace();
+        }
+        if(alive == true)
+        {
+            winnerWinner();
         }
         
     } 
@@ -73,6 +80,7 @@ public class HorrorGame
             morale -= smallChange;
             System.out.println("Morale -10: " + morale);
             System.out.println("Health -25: " + health);
+            hitsTaken++;
         }
         else if(userChoice==2)
         {
@@ -128,6 +136,7 @@ public class HorrorGame
                     System.out.println("Mother smiles, revealing razor sharp teeth");
                     System.out.println("Mother lunges at you");
                     health = 0;
+                    hitsTaken++;
                     if(death()) return;
                 }
                 else if(userChoice3 == 2)
@@ -158,6 +167,7 @@ public class HorrorGame
             System.out.println("Out of nowhere, Mother slams the door shut on your arm. You writhe in pain");
             health -= bigChange;
             System.out.println("OUCH OUCH OUCH! Health -25: " + health);
+            hitsTaken++;
             if(death()) return;
             System.out.println("What now? Enter 1 to ask Father for help or enter 2 to FIGHT BACK");
             int userChoice4 = Integer.parseInt(scanner.nextLine());
@@ -173,13 +183,15 @@ public class HorrorGame
                 System.out.println("Father stays silent in his seat, petrified");
                 System.out.println("Mother lunges towards you and breaks your neck");
                 health = 0;
+                hitsTaken++;
                 death();
             }
             else if(userChoice4 ==2 && morale<50)
             {
                 System.out.println("I'm sorry, " + playerName + ", but you do not have enough morale to fight back!");
-                System.out.println("Mother doesn't hesitate like you just did");
+                System.out.println("Mother doesn't hesitate like you do");
                 health = 0;
+                hitsTaken++;
                 if(death()) return;
             }
             else if(userChoice4 == 2 && morale>=50)
@@ -190,7 +202,7 @@ public class HorrorGame
                 String userChoice5 = scanner.nextLine();
                 while(!userChoice5.equalsIgnoreCase("yes") && !userChoice5.equalsIgnoreCase("no"))
                 {
-                    System.out.println("Come on " + playerName + "! left or right?");
+                    System.out.println("Come on " + playerName + "! Are you going to grab the juice or not?");
                     userChoice5 = scanner.nextLine();
                 }
                 if(userChoice5.equalsIgnoreCase("yes"))
@@ -198,6 +210,8 @@ public class HorrorGame
                     health += superChange;
                     System.out.println("It tastes like Heaven. You needed that, " + playerName);
                     System.out.println("Health +50: " + health);
+                    juiceCollected = true;
+                    juiceChug++;
                 }
                 else if(userChoice5.equalsIgnoreCase("no"))
                 {
@@ -210,6 +224,21 @@ public class HorrorGame
     }
     public static void theHallway()
     {
+        if(juiceCollected)
+        {
+            System.out.println( playerName + " remember the delicious juice you stole from the fridge? Chug back that sugary liquid courage!");
+            System.out.println("You: Glug, glug, glug");
+            juiceChug++;
+            health += superChange;
+            morale += bigChange;
+            System.out.println("Health + 50 " + health);
+            System.out.println("Morale +25: " + morale);
+            System.out.println("You're totally pumped to kick some demon butt! Lets go!");
+        }
+        else
+        {
+            System.out.println("Your throat feels scratchy and your blood sugar is low. If only you had grabbed the delicious juice!");
+        }
             System.out.print("Leg it, " + playerName + "! Demon's are lurking, and it isn't just Mother!");
             System.out.print("You sprint down the hallway as shadows claw at you from the walls...");
             Random random = new Random();
@@ -232,7 +261,8 @@ public class HorrorGame
                     case 7:
                         System.out.println("Get a move on couch potato, " + flyingObjects[i] + " nearly gives you a concussion!");
                         health -= tinyChange;
-                        System.out.println("Aww man! Health -10: " + health);
+                        System.out.println("Aww man! Health -5: " + health);
+                        hitsTaken++;
                         if(death()) return;
                         break;
                 
@@ -272,6 +302,7 @@ public class HorrorGame
                     System.out.println("As soon as you touch him, he transforms into the grotesque " + demons[2] + " demon and takes a large chunk out of your arm!");
                     morale = 0;
                     health -= bigChange;
+                    hitsTaken++;
                     System.out.println("You don't know what hurts more, your arm or losing Father");
                     System.out.println("Health: minus 25 " + health);
                     System.out.println("Morale: " + morale);
@@ -281,6 +312,7 @@ public class HorrorGame
                 {
                     System.out.println("Well done, " + playerName + "You remembered that Mother ate Father whole");
                     System.out.println("That couldn't be him");
+                    morale += bigChange;
                 }
             }
             
@@ -289,8 +321,9 @@ public class HorrorGame
     {
             System.out.println(demons[1] + ", a bright pink fluffy demon trips you over as you run past him");
             System.out.println(demons[1] + ": Aha, got you! You can't escape the Great " + demons[1] + "!");
-            health -= smallChange;
-            System.out.println("Ouch! Health -10: " + health);
+            health -= tinyChange;
+            System.out.println("Ouch! Health -5: " + health);
+            hitsTaken++;
             if(death()) return;
             System.out.println(" He's got you " + playerName + " Should you TICKLE him or DISTRACT him? Type it out");
             String userChoice8 = scanner.nextLine();
@@ -314,6 +347,51 @@ public class HorrorGame
                 System.out.println("You take the chance while " + demons[1] + " is distracted and leg it");
                 System.out.println("The exit door is right ahead");
             }
+    }
+    public static void decayFace()
+    {
+        System.out.println("You see a beautiful woman approach you, just as you reach the front door. She is wearing a wooly scarf that covers her mouth");
+        System.out.println("Beautiful Woman: Please excuse my scarf, I am just so cold");
+        System.out.println("You: We should't be here, we have to go!");
+        System.out.println("Beautiful Woman: Wait," + playerName + ", before we leave please tell me, do I look pretty?");
+        System.out.println("Wait a minute... How did she know your name, " + playerName);
+        System.out.println("Press 1 to tell the woman that she is pretty, or press 2 to keep running");
+        int userChoice9 = Integer.parseInt(scanner.nextLine());
+        while(userChoice9<1 || userChoice9>2)
+        {
+            System.out.println("Don't be rude, she is waiting");
+            System.out.println("Press 1 to tell the woman that she is pretty, or press 2 to ignore her");
+            userChoice9 = Integer.parseInt(scanner.nextLine());
+        }
+        if(userChoice9 == 1)
+        {
+            System.out.println("The Beautiful Woman rips off her scarf to reveal a slashed, gory smile... ");
+            System.out.println("This is no ordinary woman... that's " + demons[0] + "!");
+            System.out.println(demons[0] + " rips your heart out of your body and eats it in front of you!");
+            health = 0;
+            hitsTaken++;
+            if(death()) return;
+        }
+        else if(userChoice9 == 2)
+        {
+            System.out.println("You shove her aside with all of your strength and leap through the front door");
+            System.out.println("You: Not today Satan!");
+        }
+    }
+    public static void winnerWinner()
+    {
+        System.out.println("You fall on the grass in your yard, with a big THUD");
+        System.out.println(demons[1] + ", " + demons[2] + ", " + demons[0] + " and Mother smile and wave before the front door slams shut and your house burns down to a crisp");
+        System.out.println("Though you are are sad that Father didn't make it, you're still living and breathing, " + playerName);
+        System.out.println("========================================================================");
+        System.out.println("                              FINAL STATS                               ");
+        System.out.println("========================================================================");
+        System.out.println("Health: " + health);
+        System.out.println("Morale: " + morale);
+        System.out.println("Hits taken: " + hitsTaken);
+        System.out.println("No. of juices chugged: " + juiceChug);
+        System.out.println("Juice collected?: " + juiceCollected);
+        System.out.println("========================================================================");
     }
     public static boolean death()
     {

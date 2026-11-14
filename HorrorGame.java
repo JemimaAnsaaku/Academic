@@ -1,11 +1,12 @@
 import java.util.Scanner;
+import java.util.Random;
 public class HorrorGame
 {
     static Scanner scanner = new Scanner(System.in);
     static String playerName, mothersName;
     static int health = 50, morale = 50;
     static boolean alive = true;
-    static final int smallChange = 10, bigChange = 25, superChange = 50;
+    static final int tinyChange =5, smallChange = 10, bigChange = 25, superChange = 50;
     static boolean fatherAlive = true;
     static String[] demons = {"Decay Face", "Sir Fluffykins", "The Mimic"};
     public static void main(String[] args)
@@ -20,6 +21,10 @@ public class HorrorGame
         if(alive == true)
         {
             juice();
+        }
+        if(alive == true)
+        {
+            theHallway();
         }
         if(alive == true)
         {
@@ -57,7 +62,7 @@ public class HorrorGame
         while(userChoice<1 || userChoice>2)
         {
             System.out.println("Nice try, " + playerName + ", but you must follow the rules");
-            System.out.println("Press 1 to greet your mother or 2 to greet your father");
+            System.out.println("Press 1 to greet Mother or 2 to greet Father");
             userChoice = Integer.parseInt(scanner.nextLine());
         }
         if(userChoice==1)
@@ -173,10 +178,11 @@ public class HorrorGame
             else if(userChoice4 ==2 && morale<50)
             {
                 System.out.println("I'm sorry, " + playerName + ", but you do not have enough morale to fight back!");
-                System.out.println("Mother doesn't hesitate like you did");
+                System.out.println("Mother doesn't hesitate like you just did");
+                health = 0;
                 if(death()) return;
             }
-            else if(userChoice4 == 2 && morale>50)
+            else if(userChoice4 == 2 && morale>=50)
             {
                 System.out.println("You karate chop Mother in the neck! She hisses and ");
                 System.out.println("With your final piece of strength you peel the fridge door open.");
@@ -190,7 +196,7 @@ public class HorrorGame
                 if(userChoice5.equalsIgnoreCase("yes"))
                 {
                     health += superChange;
-                    System.out.println("You needed that, " + playerName);
+                    System.out.println("It tastes like Heaven. You needed that, " + playerName);
                     System.out.println("Health +50: " + health);
                 }
                 else if(userChoice5.equalsIgnoreCase("no"))
@@ -202,19 +208,53 @@ public class HorrorGame
             }
         }
     }
-    public static void theMimic()
+    public static void theHallway()
     {
             System.out.print("Leg it, " + playerName + "! Demon's are lurking, and it isn't just Mother!");
-            System.out.print("You've reached the end of the hallway, " + playerName + ". QUICK! Enter Left or right to make a decision");
-            System.out.println(">");
-            String userChoice6 = scanner.nextLine();
-            while(!userChoice6.equalsIgnoreCase("left") && !userChoice6.equalsIgnoreCase("right"))
+            System.out.print("You sprint down the hallway as shadows claw at you from the walls...");
+            Random random = new Random();
+            String[] flyingObjects = {"a shattered picture frame", "a football", "A pair of furry slippers", "A hammer"};
+            for(int i=0; i< flyingObjects.length;i++)
             {
-                System.out.println("No time to mess around, " + playerName + " Mother is hot on your heels!");
-                System.out.println("You can almost feel her breath behind you, make a choice!");
-                userChoice6 = scanner.nextLine();
+                System.out.println("Watch out " + playerName + ", flying objects are coming at you at FULL SPEED");
+                System.out.println("Press 1 to DUCK or press 2 to DODGE sideways");
+                int hitOrMiss = Integer.parseInt(scanner.nextLine());
+                while(hitOrMiss<1 || hitOrMiss>2)
+                {
+                    System.out.println("No time to freeze " + playerName + "! Press 1 to DUCK or press 2 to DODGE:");
+                    hitOrMiss = Integer.parseInt(scanner.nextLine());
+                }
+                int hitChance = random.nextInt(10);
+                switch(hitChance)
+                {
+                    case 1:
+                    case 4:
+                    case 7:
+                        System.out.println("Get a move on couch potato, " + flyingObjects[i] + " nearly gives you a concussion!");
+                        health -= tinyChange;
+                        System.out.println("Aww man! Health -10: " + health);
+                        if(death()) return;
+                        break;
+                
+                case 0:
+                case 2:
+                case 8:
+                    System.out.println("Clean dodge, " + playerName + "! That's got you feeling energised. Bring it on invisible demons!");
+                    health += bigChange;
+                    morale += bigChange;
+                    System.out.println("Health +25: " + health);
+                    System.out.println("Morale +25: " + morale);
+                    break;
+                default:
+                    System.out.println("Nice reflexes, " + playerName + "! That was a near miss... phewww");
+                }
+    
             }
-            if(userChoice6.equalsIgnoreCase("left") && fatherAlive == false)
+        System.out.println(" You made it, " + playerName + " But the devilish vibe is far from over...");
+    }
+    public static void theMimic()
+    {
+            if(fatherAlive == false)
             {
                 System.out.print("You throw yourself left, trying your hardest to escape what used to be home");
                 System.out.println("You see someone hurt on the floor. It's Father! It's a miracle!");
@@ -243,6 +283,7 @@ public class HorrorGame
                     System.out.println("That couldn't be him");
                 }
             }
+            
     }            
     public static void sirFluffykins()
     {

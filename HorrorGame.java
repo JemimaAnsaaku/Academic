@@ -396,6 +396,16 @@ public class HorrorGame
         System.out.println("                       Juice collected?: " + juiceCollected);
         System.out.println("========================================================================");
     }
+    // This method is to insert a typewriter effect for the program resembling arcade-style horror text
+    public static void typeText(String message)
+    {
+        for(int i=0; i< message.length(); i++)
+        {
+            System.out.print(message.charAt(i));
+            Thread.sleep(35); // Speed in milliseconds 
+        }
+        System.out.println(); // instructs java to move to the next line once it is finished.
+    }
     public static boolean death()
     {
         if(health <=0)

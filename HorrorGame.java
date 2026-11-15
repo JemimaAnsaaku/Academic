@@ -41,6 +41,7 @@ public class HorrorGame
         {
             winnerWinner();
         }
+        scanner.close();
         
     } 
     public static void introduction()
@@ -151,9 +152,9 @@ public class HorrorGame
                     System.out.println("You tell Father to stop being such a wuss, he nods shakily");
                     System.out.println("Father: " + mothersName + ", I don't know what has gotten into you but this is unacceptable-");
                     System.out.println("Before Father can finish his sentence, Mother lunges and swallows him whole");
-                    System.out.println("DAAAAAAAAAAAD...");
-                    System.out.println("And its all your fault..." + playerName);
-                    morale -= superChange;
+                    System.out.println(playerName + ": DAAAAAAAAAAAD...");
+                    System.out.println("Its all your fault" + playerName + "...");
+                    morale = 0;
                     System.out.println("Morale -50: " + morale);
                     System.out.println("RUN!");
                     fatherAlive = false;
@@ -224,10 +225,11 @@ public class HorrorGame
     }
     public static void theHallway()
     {
+        System.out.println(" The hallway is pitch black, but you still see figures moving in the darkness... ");
         if(juiceCollected)
         {
             System.out.println( playerName + " remember the delicious juice you stole from the fridge? Chug back that sugary liquid courage!");
-            System.out.println("You: Glug, glug, glug");
+            System.out.println(playerName + ": Glug, glug, glug");
             juiceChug++;
             health += superChange;
             morale += bigChange;
@@ -280,13 +282,12 @@ public class HorrorGame
                 }
     
             }
-        System.out.println(" You made it, " + playerName + " But the devilish vibe is far from over...");
+        System.out.println("You made it, " + playerName + " But the devilish vibes are still far from over...");
     }
     public static void theMimic()
     {
             if(fatherAlive == false)
             {
-                System.out.print("You throw yourself left, trying your hardest to escape what used to be home");
                 System.out.println("You see someone hurt on the floor. It's Father! It's a miracle!");
                 System.out.println("Press 1 to help Father, or press 2 to leave him to his fate");
                 int userChoice7 = Integer.parseInt(scanner.nextLine());
@@ -304,7 +305,7 @@ public class HorrorGame
                     health -= bigChange;
                     hitsTaken++;
                     System.out.println("You don't know what hurts more, your arm or losing Father");
-                    System.out.println("Health: minus 25 " + health);
+                    System.out.println("Health -25: " + health);
                     System.out.println("Morale: " + morale);
                     if(death()) return;
                 }
@@ -319,13 +320,13 @@ public class HorrorGame
     }            
     public static void sirFluffykins()
     {
-            System.out.println(demons[1] + ", a bright pink fluffy demon trips you over as you run past him");
+            System.out.println(demons[1] + ", a bright pink fluffy demon, trips you over as you run past him");
             System.out.println(demons[1] + ": Aha, got you! You can't escape the Great " + demons[1] + "!");
             health -= tinyChange;
             System.out.println("Ouch! Health -5: " + health);
             hitsTaken++;
             if(death()) return;
-            System.out.println(" He's got you " + playerName + " Should you TICKLE him or DISTRACT him? Type it out");
+            System.out.println(" He's got you " + playerName + " Should you TICKLE him or DISTRACT him? Check your spelling");
             String userChoice8 = scanner.nextLine();
             while(!userChoice8.equalsIgnoreCase("tickle") && !userChoice8.equalsIgnoreCase("distract"))
             {
@@ -350,9 +351,9 @@ public class HorrorGame
     }
     public static void decayFace()
     {
-        System.out.println("You see a beautiful woman approach you, just as you reach the front door. She is wearing a wooly scarf that covers her mouth");
+        System.out.println("But a beautiful woman approaches you first. She is wearing a wooly scarf that covers her mouth");
         System.out.println("Beautiful Woman: Please excuse my scarf, I am just so cold");
-        System.out.println("You: We should't be here, we have to go!");
+        System.out.println( playerName + ": We should't be here, we have to go!");
         System.out.println("Beautiful Woman: Wait," + playerName + ", before we leave please tell me, do I look pretty?");
         System.out.println("Wait a minute... How did she know your name, " + playerName);
         System.out.println("Press 1 to tell the woman that she is pretty, or press 2 to keep running");
@@ -374,23 +375,25 @@ public class HorrorGame
         }
         else if(userChoice9 == 2)
         {
-            System.out.println("You shove her aside with all of your strength and leap through the front door");
-            System.out.println("You: Not today Satan!");
+            System.out.println( playerName + ": Not today Satan!");
+            System.out.println("That beautiful woman is actually " + demons[0]);
+            System.out.println("You shove the demon aside with all of your strength and leap through the front door");
         }
     }
     public static void winnerWinner()
     {
-        System.out.println("You fall on the grass in your yard, with a big THUD");
-        System.out.println(demons[1] + ", " + demons[2] + ", " + demons[0] + " and Mother smile and wave before the front door slams shut and your house burns down to a crisp");
-        System.out.println("Though you are are sad that Father didn't make it, you're still living and breathing, " + playerName);
+        System.out.println("You fall onto the grass in your garden, with a big THUD");
+        System.out.println(demons[1] + ", " + demons[2] + ", " + demons[0] + " and Mother all smile and wave before the front door slams shut and your house burns down to a crisp");
+        System.out.println("Though you are sad that Father didn't make it, at least you're still living and breathing, " + playerName + ".");
+        System.out.println("You'll need a lot of therapy though...");
         System.out.println("========================================================================");
-        System.out.println("                              FINAL STATS                               ");
+        System.out.println("                              WINNING STATS                             ");
         System.out.println("========================================================================");
-        System.out.println("Health: " + health);
-        System.out.println("Morale: " + morale);
-        System.out.println("Hits taken: " + hitsTaken);
-        System.out.println("No. of juices chugged: " + juiceChug);
-        System.out.println("Juice collected?: " + juiceCollected);
+        System.out.println("                         Health: " + health);
+        System.out.println("                         Morale: " + morale);
+        System.out.println("                        Hits taken: " + hitsTaken);
+        System.out.println("                      No. of juices chugged: " + juiceChug);
+        System.out.println("                       Juice collected?: " + juiceCollected);
         System.out.println("========================================================================");
     }
     public static boolean death()
@@ -400,6 +403,15 @@ public class HorrorGame
             System.out.println(playerName + ", stay with me...");
             System.out.println(playerName + "...?");
             System.out.println("GAME OVER");
+            System.out.println("====================================================");
+            System.out.println("                   AUTOPSY REPORT                   ");
+            System.out.println("====================================================");
+            System.out.println("                    Health: " +health);
+            System.out.println("                    Morale: " + morale);
+            System.out.println("                  Hits taken: " + hitsTaken);
+            System.out.println("              No. of juices chugged: " + juiceChug);
+            System.out.println("                 Juice collected?: " + juiceCollected);
+            System.out.println("====================================================");
             alive = false;
             return true;
         }

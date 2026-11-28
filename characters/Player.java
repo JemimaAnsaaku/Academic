@@ -1,8 +1,12 @@
+package characters;
+
+import game.HorrorGame;
+
 public class Player 
 {
-    String playerName, mothersName, fathersName;
-    int health = 50, morale = 50, hitsTaken =0, fatality = 0, healthBoosts = 0, moraleBoosts = 0, moralePenalty = 0;
-    boolean alive = true, fatherAlive = true;
+    public String playerName, mothersName, fathersName;
+    public int health = 50, morale = 50, hitsTaken =0, fatality = 0, healthBoosts = 0, moraleBoosts = 0, moralePenalty = 0;
+    public boolean alive = true, fatherAlive = true;
 
     public void takeDamage(int amount)
     {

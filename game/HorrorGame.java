@@ -74,6 +74,7 @@ public class HorrorGame
         }
         scanner.close();
     } 
+    // Collects player and parent names to personalise dialogue
     public static void introduction()
     {
 
@@ -93,6 +94,7 @@ public class HorrorGame
         typeText("Don't say I didn't warn you...");
 
     }
+    // Handles the opening kitchen scene and initial greeting choice.
     public static void breakfast(Room currentRoom)
     {
         typeText("Breakfast smells delicious as ever");
@@ -101,14 +103,8 @@ public class HorrorGame
         typeText("Father is sat at the table, " + currentRoom.getDemon() + " faces away from the both of you by the " + currentRoom.getFeature());
         pause(1500);
         System.out.println("PRESS 1 to greet " + currentRoom.getDemon() + " or PRESS 2 to greet Father");
-        int userChoice = Integer.parseInt(scanner.nextLine());
-        while(userChoice<1 || userChoice>2)
-        {
-            typeText("Nice try, " + player.playerName + ", but you must follow the rules, " + currentRoom.getDemon() + " is waiting!");
-            pause(1500);
-            System.out.println("PRESS 1 to greet Mother or 2 to greet Father");
-            userChoice = Integer.parseInt(scanner.nextLine());
-        }
+        int userChoice = getChoice(1, 2, "Nice try, " + player.playerName + ", but you must follow the rules, " + currentRoom.getDemon() + " is waiting!", "PRESS 1 to greet Mother or 2 to greet Father");
+
         if(userChoice==1)
         {
             typeText(currentRoom.getDemon() + " throws a kitchen knife at you, giving you a nasty gash on your arm");
@@ -124,19 +120,13 @@ public class HorrorGame
             player.getMorale(smallChange);
         }
     }
+    // Handles the fridge/juice encounter and branching choices involving Mother and Father.
     public static void juiceAsk(Room currentRoom)
     {
         typeText("As you take a seat next to Father, you realise that you are thirsty, " +  currentRoom.getName() + " sounds good");
         pause(1500);
         System.out.println("PRESS 1 to ask Father for " + currentRoom.getName() + " or PRESS 2 to ask " + currentRoom.getDemon());
-        int userChoice1 = Integer.parseInt(scanner.nextLine());
-        while(userChoice1<1 || userChoice1>2)
-        {
-            typeText("Don't be shy, " + player.playerName + ", choose a parent to fetch you some " +  currentRoom.getName());
-            pause(1500);
-            System.out.println("PRESS 1 to ask Father for " + currentRoom.getName() +  " or PRESS 2 to ask " + currentRoom.getDemon());
-            userChoice1 = Integer.parseInt(scanner.nextLine());
-        }
+        int userChoice1 = getChoice(1, 2, "Don't be shy, " + player.playerName + ", choose a parent to fetch you some " +  currentRoom.getName(), "PRESS 1 to ask Father for " + currentRoom.getName() +  " or PRESS 2 to ask " + currentRoom.getDemon());
         if(userChoice1 == 1)
         {
             typeText("Father nods, then rises from his seat");
@@ -145,15 +135,9 @@ public class HorrorGame
             player.loseMorale(bigChange);
             typeText("You feel terrible for Father");
             pause(1000);
+
             System.out.println("What will you do, " +player.playerName + "? ENTER 1 to defend Father or ENTER 2 to tell Father to defend himself");
-            int userChoice2 = Integer.parseInt(scanner.nextLine());
-            while(userChoice2 < 1 || userChoice2 > 2)
-            {
-                typeText("Ah ah ah, that was not a valid option");
-                pause(1500);
-                System.out.println("What will you do, " + player.playerName + "? ENTER 1 to defend Father or ENTER 2 to tell Father to defend himself");
-                userChoice2 = Integer.parseInt(scanner.nextLine());
-            }
+            int userChoice2 = getChoice(1, 2, "Ah ah ah, that was not a valid option", "What will you do, " + player.playerName + "? ENTER 1 to defend Father or ENTER 2 to tell Father to defend himself");
             if(userChoice2 == 1)
             {
                 typeText("You tell " + currentRoom.getDemon() + " that she is acting like a real meanie");
@@ -161,14 +145,7 @@ public class HorrorGame
                 typeText(currentRoom.getDemon() + ": " + player.playerName + ", that is no way to speak to " + currentRoom.getDemon() + ", apologise at once");
                 pause(1500);
                 System.out.println("ENTER 1 to refuse or ENTER 2 to apologise");
-                int userChoice3 = Integer.parseInt(scanner.nextLine());
-                while(userChoice3 < 1 || userChoice3 > 2 )
-                {
-                    typeText(currentRoom.getDemon() + " is waiting for a valid reply");
-                    pause(1500);
-                    System.out.println("PRESS 1 to stand on business or PRESS 2 to apologise");
-                    userChoice3 = Integer.parseInt(scanner.nextLine());
-                }
+                int userChoice3 = getChoice(1, 2, currentRoom.getDemon() + " is waiting for a valid reply", "PRESS 1 to stand on business or PRESS 2 to apologise");
                 if(userChoice3 == 1)
                 {
                     typeText("You tell " + currentRoom.getDemon() + " that she is acting crazy");
@@ -211,14 +188,7 @@ public class HorrorGame
             System.out.println("OUCH OUCH OUCH!");
             pause(1500);
             System.out.println("What now? ENTER 1 to ask Father for help or ENTER 2 to FIGHT BACK");
-            int userChoice4 = Integer.parseInt(scanner.nextLine());
-            while(userChoice4 <1 || userChoice4 > 2)
-            {
-                typeText("You must select a valid option, your life depends on it");
-                pause(1500);
-                System.out.println("What now? PRESS 1 to ask Father for help or PRESS 2 to FIGHT BACK");
-                userChoice4 = Integer.parseInt(scanner.nextLine());
-            }
+            int userChoice4 = getChoice(1, 2, "You must select a valid option, your life depends on it", "What now? PRESS 1 to ask Father for help or PRESS 2 to FIGHT BACK");
             if(userChoice4 == 1)
             {
                 typeText("You scream for Father to help you");
@@ -264,24 +234,25 @@ public class HorrorGame
             }
         }
     }
+    // Runs the hallway dodge sequence against flying household objects and random hit rolls
     public static void theHallway(Room currentRoom)
     {
         typeText(currentRoom.getName() + " is pitch black, but you still see " + currentRoom.getDemon() + " moving in the darkness... ");
         typeText("Leg it, " + player.playerName + "! " + currentRoom.getDemon() + "'s are lurking, and it isn't just Mother!");
         typeText("You sprint down the hallway as  " + currentRoom.getFeature() + " are mysteriously hurled at you, at lightening speed");
         
-        String[] flyingObjects = {"a shattered family portrait", "a football", "a furry slipper", "a hammer", "a toothbrush", "an ironing board", "a mobile phone", "a water bottle", "a toilet seat", " a mirror"};
+        String[] flyingObjects = {"a shattered family portrait", "a football", "a furry slipper", "a hammer", "a toothbrush", "an ironing board", "a mobile phone", "a water bottle", "a toilet seat", "a mirror"};
             for(int i=0; i< flyingObjects.length;i++)
             {
                 typeText("Watch out " + player.playerName + ", " + flyingObjects[i] + " is coming at you at FULL SPEED");
                 System.out.println("PRESS 1 to DUCK or PRESS 2 to DODGE sideways");
-                int hitOrMiss = Integer.parseInt(scanner.nextLine());
-                while(hitOrMiss<1 || hitOrMiss>2)
-                {
-                    System.out.println("No time to freeze " + player.playerName + "! PRESS 1 to DUCK or PRESS 2 to DODGE");
-                    hitOrMiss = Integer.parseInt(scanner.nextLine());
-                }
+                int hitOrMiss = getChoice(1, 2, "No time to freeze, " + player.playerName + "!", "PRESS 1 to DUCK or PRESS 2 to DODGE");
                 int hitChance = random.nextInt(10);
+                if(hitOrMiss == 2)
+                {
+                    // Dodging sideways shifts the roll slightly to give a better shot at a clean dodge
+                    hitChance = (hitChance + 1) % 10;
+                }
                 switch(hitChance)
                 {
                     case 1:
@@ -308,6 +279,7 @@ public class HorrorGame
         pause(2000);
         System.out.println("You only just made it, " + player.playerName + " But the devilish vibes are still far from over...");
     }
+    // Handles the Mimic trp when Father was aleady dead earlier in the story.
     public static void theMimic(Room currentRoom)
     {
             if(player.fatherAlive == false)
@@ -315,14 +287,7 @@ public class HorrorGame
                 typeText("You spot " + currentRoom.getFeature() + ". It looks like Father!");
                 pause(1500);
                 System.out.println("PRESS 1 to help Father, or PRESS 2 to leave him to his fate");
-                int userChoice7 = Integer.parseInt(scanner.nextLine());
-                while(userChoice7<1 || userChoice7 > 2)
-                {
-                    typeText(player.playerName + " I know that it's hard, but you must choose!");
-                    pause(1000);
-                    System.out.println("PRESS 1 to help Father, or PRESS 2 to leave him to his fate");
-                    userChoice7 = Integer.parseInt(scanner.nextLine());
-                }
+                int userChoice7 = getChoice(1, 2, player.playerName + " I know that it's hard, but you must choose!", "PRESS 1 to help Father, or PRESS 2 to leave him to his fate");
                 if(userChoice7 == 1)
                 {
                     typeText(player.playerName + ": Father, come on, lets go, we don't have time");
@@ -343,7 +308,8 @@ public class HorrorGame
                 }
             }
             
-    }            
+    }
+    // Handles the sirFluffykins encounter with text-based escape choices
     public static void sirFluffykins(Room currentRoom)
     {
             typeText(currentRoom.getDemon() + ", a " + currentRoom.getFeature() + ", trips you over as you run past him");
@@ -378,6 +344,7 @@ public class HorrorGame
                 System.out.println("The EXIT door is right ahead");
             }
     }
+    // Handles Decay Face enounter, juice consumption and front door escape choice 
     public static void decayFace(Room currentRoom)
     {
         if(juice.collected)
@@ -404,14 +371,7 @@ public class HorrorGame
         typeText("Wait a minute... How did she know your name?");
         pause(3000);
         System.out.println("PRESS 1 to tell the woman that she is pretty, or PRESS 2 to keep running");
-        int userChoice9 = Integer.parseInt(scanner.nextLine());
-        while(userChoice9<1 || userChoice9>2)
-        {
-            typeText("Don't keep the Lady waiting, " + player.playerName);
-            pause(1500);
-            System.out.println("PRESS 1 to tell the woman that she is pretty, or PRESS 2 to ignore her");
-            userChoice9 = Integer.parseInt(scanner.nextLine());
-        }
+        int userChoice9 = getChoice(1, 2, "Don't keep the Lady waiting, " + player.playerName, "PRESS 1 to tell the woman that she is pretty, or PRESS 2 to ignore her");
         if(userChoice9 == 1)
         {
             typeText("The Beautiful Woman rips off her scarf to reveal a slashed, gory smile... ");
@@ -430,6 +390,7 @@ public class HorrorGame
             pause(1500);
         }
     }
+    // Displays the surviving ending based on morale and whether Father is still alive
     public static void winnerWinner()
     {
         if(player.morale>60 && player.fatherAlive == true)
@@ -470,7 +431,7 @@ public class HorrorGame
         System.out.println("                   Father saved?: " + fatherSaved);
         System.out.println("====================================================");
     }
-    // This method is to insert a typewriter effect for the program resembling arcade-style horror text
+    // This method is to insert a typewriter effect for the program resembling arcade-style horror text by printing text character by character.
     public static void typeText(String message)
     {
         try
@@ -497,6 +458,38 @@ public class HorrorGame
         {
             Thread.currentThread().interrupt();
         }
+    }
+    // Tries to read a number from the user and loops until it is a valid choice in range
+    public static int getChoice(int min, int max, String retryMessage, String promptMessage)
+    {
+        int choice = 0;
+        boolean valid = false;
+        while(!valid)
+        {
+            try
+            {
+                choice = Integer.parseInt(scanner.nextLine().trim());
+                if(choice >= min && choice <=max)
+                {
+                    valid = true;
+                }
+                else
+                {
+                    typeText(retryMessage);
+                    System.out.println();
+                    pause(1000);
+                    System.out.println(promptMessage);
+                }
+            }
+            catch(NumberFormatException e)
+            {
+                typeText(retryMessage);
+                System.out.println();
+                pause(1000);
+                System.out.println(promptMessage);
+            }
+        }
+        return choice;
     }
     public static boolean death()
     {

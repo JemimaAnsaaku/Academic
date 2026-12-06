@@ -1,12 +1,30 @@
 package juiceState;
 
 import game.HorrorGame;
+import StateChange.StateChanges;
 
 public class Juice
 {
-    public boolean collected = false;
-    public int chugged = 0;
+    static StateChanges stateChanges = new StateChanges();
+    private boolean collected = false;
+    private int chugged = 0;
 
+    public boolean getCollected()
+    {
+        return this.collected;
+    }
+    public void setCollected(boolean collected)
+    {
+        this.collected = collected;
+    }
+    public int getChugged()
+    {
+        return this.chugged;
+    }
+    public void setChugged(int chugged)
+    {
+        this.chugged = chugged;
+    }
     public void drink()
     {
         collected = true;
@@ -14,8 +32,8 @@ public class Juice
         HorrorGame.typeText("Glug, glug, glug, glug...");
         HorrorGame.typeText("BURP");
         HorrorGame.pause(2000);
-        HorrorGame.player.getHealth(HorrorGame.superChange);
-        HorrorGame.player.getMorale(HorrorGame.bigChange);
+        HorrorGame.player.getHealth(stateChanges.getSuperChange());
+        HorrorGame.player.getMorale(stateChanges.getBigChange());
         
     }
 }

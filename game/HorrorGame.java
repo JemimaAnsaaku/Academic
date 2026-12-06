@@ -6,16 +6,16 @@ import java.util.Random;
 import characters.Player;
 import rooms.Room;
 import juiceState.Juice;
+import StateChange.StateChanges;
 
 public class HorrorGame
 {
     static Scanner scanner = new Scanner(System.in);
     static Random random = new Random();
     public static Player player = new Player();
+    static StateChanges stateChanges = new StateChanges();
     public static Juice juice = new Juice();
-    public static final int tinyChange =5, smallChange = 10, bigChange = 25, superChange = 50;
     static String[] demons = {"Decay Face", "Sir Fluffykins", "The Mimic"};
-    static boolean fatherSaved = false;
     public static void main(String[] args)
     {
         introduction();
@@ -33,7 +33,7 @@ public class HorrorGame
         for (int i = 0; i< rooms.length; i++)
         {   
             //Stops the room progression immediately if the player died in the room before.
-            if(!player.alive)
+            if(!player.getAlive())
             {
                 break;
             }
@@ -68,7 +68,7 @@ public class HorrorGame
             decayFace(currentRoom);
            }
         }
-        if(player.alive)
+        if(player.getAlive())
         {
             winnerWinner();
         }
@@ -80,17 +80,17 @@ public class HorrorGame
 
         typeText("Who dares ENTER here?");
         typeText("What do they call you?");
-        player.playerName = scanner.nextLine();
+        player.setPlayerName(scanner.nextLine());
 
-        typeText("You shouldn't be here, " + player.playerName);
+        typeText("You shouldn't be here, " + player.getPlayerName());
         
         typeText("What is Mother's name?");
-        player.mothersName = scanner.nextLine();
+        player.setMothersName(scanner.nextLine());
 
-        typeText("I don't mean to pry, " + player.playerName + ", but what is Father's name?");
-        player.fathersName = scanner.nextLine();
+        typeText("I don't mean to pry, " + player.getPlayerName() + ", but what is Father's name?");
+        player.setFathersName(scanner.nextLine());
         
-        typeText(player.mothersName + " isn't feeling like herself...");
+        typeText(player.getMothersName() + " isn't feeling like herself...");
         typeText("Don't say I didn't warn you...");
 
     }
@@ -103,21 +103,21 @@ public class HorrorGame
         typeText("Father is sat at the table, " + currentRoom.getDemon() + " faces away from the both of you by the " + currentRoom.getFeature());
         pause(1500);
         System.out.println("PRESS 1 to greet " + currentRoom.getDemon() + " or PRESS 2 to greet Father");
-        int userChoice = getChoice(1, 2, "Nice try, " + player.playerName + ", but you must follow the rules, " + currentRoom.getDemon() + " is waiting!", "PRESS 1 to greet Mother or 2 to greet Father");
+        int userChoice = getChoice(1, 2, "Nice try, " + player.getPlayerName() + ", but you must follow the rules, " + currentRoom.getDemon() + " is waiting!", "PRESS 1 to greet Mother or 2 to greet Father");
 
         if(userChoice==1)
         {
             typeText(currentRoom.getDemon() + " throws a kitchen knife at you, giving you a nasty gash on your arm");
-            typeText(currentRoom.getDemon() +": Sorry, " + player.playerName + ", the knife slipped from my hands... HAHAHAHHAHAHA");
-            player.takeDamage(bigChange);
-            player.loseMorale(smallChange);
+            typeText(currentRoom.getDemon() +": Sorry, " + player.getPlayerName() + ", the knife slipped from my hands... HAHAHAHHAHAHA");
+            player.takeDamage(stateChanges.getBigChange());
+            player.loseMorale(stateChanges.getSmallChange());
 
         }
         else if(userChoice==2)
         {
             typeText("Father gives you a small, worried smile");
-            typeText("You've always loved Father's smile, " + player.playerName);
-            player.getMorale(smallChange);
+            typeText("You've always loved Father's smile, " + player.getPlayerName());
+            player.getMorale(stateChanges.getSmallChange());
         }
     }
     // Handles the fridge/juice encounter and branching choices involving Mother and Father.
@@ -126,23 +126,23 @@ public class HorrorGame
         typeText("As you take a seat next to Father, you realise that you are thirsty, " +  currentRoom.getName() + " sounds good");
         pause(1500);
         System.out.println("PRESS 1 to ask Father for " + currentRoom.getName() + " or PRESS 2 to ask " + currentRoom.getDemon());
-        int userChoice1 = getChoice(1, 2, "Don't be shy, " + player.playerName + ", choose a parent to fetch you some " +  currentRoom.getName(), "PRESS 1 to ask Father for " + currentRoom.getName() +  " or PRESS 2 to ask " + currentRoom.getDemon());
+        int userChoice1 = getChoice(1, 2, "Don't be shy, " + player.getPlayerName() + ", choose a parent to fetch you some " +  currentRoom.getName(), "PRESS 1 to ask Father for " + currentRoom.getName() +  " or PRESS 2 to ask " + currentRoom.getDemon());
         if(userChoice1 == 1)
         {
             typeText("Father nods, then rises from his seat");
             typeText(currentRoom.getDemon() + " slams her spatula hard on the counter");
             typeText("Father jumps, then quickly sits back down");
-            player.loseMorale(bigChange);
+            player.loseMorale(stateChanges.getBigChange());
             typeText("You feel terrible for Father");
             pause(1000);
 
-            System.out.println("What will you do, " +player.playerName + "? ENTER 1 to defend Father or ENTER 2 to tell Father to defend himself");
-            int userChoice2 = getChoice(1, 2, "Ah ah ah, that was not a valid option", "What will you do, " + player.playerName + "? ENTER 1 to defend Father or ENTER 2 to tell Father to defend himself");
+            System.out.println("What will you do, " +player.getPlayerName() + "? ENTER 1 to defend Father or ENTER 2 to tell Father to defend himself");
+            int userChoice2 = getChoice(1, 2, "Ah ah ah, that was not a valid option", "What will you do, " + player.getPlayerName() + "? ENTER 1 to defend Father or ENTER 2 to tell Father to defend himself");
             if(userChoice2 == 1)
             {
                 typeText("You tell " + currentRoom.getDemon() + " that she is acting like a real meanie");
                 typeText(currentRoom.getDemon() +"'s head twists 180 degrees to stare at you directly");
-                typeText(currentRoom.getDemon() + ": " + player.playerName + ", that is no way to speak to " + currentRoom.getDemon() + ", apologise at once");
+                typeText(currentRoom.getDemon() + ": " + player.getPlayerName() + ", that is no way to speak to " + currentRoom.getDemon() + ", apologise at once");
                 pause(1500);
                 System.out.println("ENTER 1 to refuse or ENTER 2 to apologise");
                 int userChoice3 = getChoice(1, 2, currentRoom.getDemon() + " is waiting for a valid reply", "PRESS 1 to stand on business or PRESS 2 to apologise");
@@ -157,7 +157,7 @@ public class HorrorGame
                 else if(userChoice3 == 2)
                 {
                     typeText("You apologise quickly");
-                    typeText(currentRoom.getDemon() + ": Get out of my sight, " + player.playerName + ", you do not want me to catch you");
+                    typeText(currentRoom.getDemon() + ": Get out of my sight, " + player.getPlayerName() + ", you do not want me to catch you");
                     pause(1500);
                     System.out.println("RUN");
                 }
@@ -165,24 +165,24 @@ public class HorrorGame
             else if(userChoice2==2)
                 {
                     typeText("You tell Father to stop being such a wuss, he nods shakily");
-                    typeText("Father: " + player.mothersName + ", I don't know what has gotten into you but this is unacceptable-");
+                    typeText("Father: " + player.getMothersName() + ", I don't know what has gotten into you but this is unacceptable-");
                     typeText("Before Father can finish his sentence... " + currentRoom.getDemon() + " lunges and swallows him whole");
                     pause(1500);
-                    typeText(player.playerName + ": DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD...");
+                    typeText(player.getPlayerName() + ": DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD...");
                     pause(1500);
-                    typeText("And its all your fault, " + player.playerName + "...");
+                    typeText("And its all your fault, " + player.getPlayerName() + "...");
                     player.moraleFatality();
                     System.out.println("RUN!");
-                    player.fatherAlive = false;
+                    player.setFatherAlive(false);
                 }
             }
         else if(userChoice1 == 2)
         {
             typeText("You quietly ask " + currentRoom.getDemon() + " for " + currentRoom.getName());
-            typeText(currentRoom.getDemon() + ": Come and fetch it yourself, " + player.playerName);
+            typeText(currentRoom.getDemon() + ": Come and fetch it yourself, " + player.getPlayerName());
             typeText("You nervously walk toward the " + currentRoom.getFeature() + " and open the door");
             typeText("Out of nowhere, " + currentRoom.getDemon() + " slams the door shut on your arm. You writhe in pain");
-            player.takeDamage(bigChange);
+            player.takeDamage(stateChanges.getBigChange());
             if(death()) return;
             pause(1500);
             System.out.println("OUCH OUCH OUCH!");
@@ -198,24 +198,24 @@ public class HorrorGame
                 player.instantDeath();
                 if(death()) return;
             }
-            else if(userChoice4 ==2 && player.morale<50)
+            else if(userChoice4 ==2 && player.getMorale()<50)
             {
-                typeText("I'm sorry, " + player.playerName + ", but you do not have enough morale to fight back!");
+                typeText("I'm sorry, " + player.getPlayerName() + ", but you do not have enough morale to fight back!");
                 pause(1500);
                 typeText(currentRoom.getDemon() + " doesn't hesitate like you...");
                 player.instantDeath();
                 if(death()) return;
             }
-            else if(userChoice4 == 2 && player.morale>=50)
+            else if(userChoice4 == 2 && player.getMorale()>=50)
             {
                 typeText("You karate chop " + currentRoom.getDemon() + " in the neck! She hisses...");
                 typeText("With your final piece of strength you peel the fridge door open.");
                 pause(1500);
-                System.out.println(currentRoom.getName() + "! " + player.playerName + ", quick! Will you grab it? YES or NO?");
+                System.out.println(currentRoom.getName() + "! " + player.getPlayerName() + ", quick! Will you grab it? YES or NO?");
                 String userChoice5 = scanner.nextLine();
                 while(!userChoice5.equalsIgnoreCase("YES") && !userChoice5.equalsIgnoreCase("no"))
                 {
-                    typeText("Come on " + player.playerName + "! Are you going to grab the " +  currentRoom.getName() + " or not?");
+                    typeText("Come on " + player.getPlayerName() + "! Are you going to grab the " +  currentRoom.getName() + " or not?");
                     pause(1000);
                     System.out.println("ENTER YES or NO");
                     userChoice5 = scanner.nextLine();
@@ -223,13 +223,13 @@ public class HorrorGame
                 if(userChoice5.equalsIgnoreCase("YES"))
                 {
                     juice.drink();
-                    typeText("It tastes like Heaven. You needed that, " + player.playerName);
+                    typeText("It tastes like Heaven. You needed that, " + player.getPlayerName());
 
                 }
                 else if(userChoice5.equalsIgnoreCase("NO"))
                 {
-                    typeText("You were too chicken to simply grab the bottle, " + player.playerName + "! Now you're too thirsty to fight back. Just run!");
-                    player.loseMorale(bigChange);
+                    typeText("You were too chicken to simply grab the bottle, " + player.getPlayerName() + "! Now you're too thirsty to fight back. Just run!");
+                    player.loseMorale(stateChanges.getBigChange());
                 }
             }
         }
@@ -238,20 +238,25 @@ public class HorrorGame
     public static void theHallway(Room currentRoom)
     {
         typeText(currentRoom.getName() + " is pitch black, but you still see " + currentRoom.getDemon() + " moving in the darkness... ");
-        typeText("Leg it, " + player.playerName + "! " + currentRoom.getDemon() + "'s are lurking, and it isn't just Mother!");
+        typeText("Leg it, " + player.getPlayerName() + "! " + currentRoom.getDemon() + "'s are lurking, and it isn't just Mother!");
         typeText("You sprint down the hallway as  " + currentRoom.getFeature() + " are mysteriously hurled at you, at lightening speed");
         
         String[] flyingObjects = {"a shattered family portrait", "a football", "a furry slipper", "a hammer", "a toothbrush", "an ironing board", "a mobile phone", "a water bottle", "a toilet seat", "a mirror"};
             for(int i=0; i< flyingObjects.length;i++)
             {
-                typeText("Watch out " + player.playerName + ", " + flyingObjects[i] + " is coming at you at FULL SPEED");
+                typeText("Watch out " + player.getPlayerName() + ", " + flyingObjects[i] + " is coming at you at FULL SPEED");
                 System.out.println("PRESS 1 to DUCK or PRESS 2 to DODGE sideways");
-                int hitOrMiss = getChoice(1, 2, "No time to freeze, " + player.playerName + "!", "PRESS 1 to DUCK or PRESS 2 to DODGE");
+                int hitOrMiss = getChoice(1, 2, "No time to freeze, " + player.getPlayerName() + "!", "PRESS 1 to DUCK or PRESS 2 to DODGE");
                 int hitChance = random.nextInt(10);
-                if(hitOrMiss == 2)
+                if(hitOrMiss == 2 && player.getMorale() >= 70)
                 {
-                    // Dodging sideways shifts the roll slightly to give a better shot at a clean dodge
+                    // Dodging sideways shifts the roll slightly to give a better shot at a clean dodge if player presses 2 and has a morale equal to or greater than 70
                     hitChance = (hitChance + 1) % 10;
+                }
+                else if(hitOrMiss == 2 && player.getMorale() < 70)
+                {
+                    // Dodging sideways shifts the roll to give a slightly worse shot at a clean dodge if player presses 2 and has a morale equal to or less than 70
+                    hitChance = (hitChance -1 +10) % 10;
                 }
                 switch(hitChance)
                 {
@@ -259,7 +264,7 @@ public class HorrorGame
                     case 4:
                     case 7:
                         typeText("Get a move on couch potato, " + flyingObjects[i] + " nearly gives you a concussion!");
-                        player.takeDamage(smallChange);
+                        player.takeDamage(stateChanges.getSmallChange());
                         if(death()) return;
                         System.out.println("Aww man, that stings");
                         break;
@@ -267,33 +272,34 @@ public class HorrorGame
                 case 0:
                 case 2:
                 case 8:
-                    typeText("Clean dodge, " + player.playerName + "! That's got you feeling energised. Bring it on invisible demons!");
-                    player.getHealth(smallChange);
-                    player.getMorale(smallChange);
+                    typeText("Clean dodge, " + player.getPlayerName() + "! That's got you feeling energised. Bring it on invisible demons!");
+                    player.getHealth(stateChanges.getSmallChange());
+                    player.getMorale(stateChanges.getSmallChange());
                     break;
                 default:
-                    typeText("Nice reflexes, " + player.playerName + "! That was close... phewww");
+                    typeText("woah, " + player.getPlayerName() + "! That was close... gulp");
+                    player.loseMorale(stateChanges.getTinyChange());
                 }
     
             }
         pause(2000);
-        System.out.println("You only just made it, " + player.playerName + " But the devilish vibes are still far from over...");
+        System.out.println("You only just made it, " + player.getPlayerName() + " But the devilish vibes are still far from over...");
     }
     // Handles the Mimic trp when Father was aleady dead earlier in the story.
     public static void theMimic(Room currentRoom)
     {
-            if(player.fatherAlive == false)
+            if(player.getFatherAlive() == false)
             {
                 typeText("You spot " + currentRoom.getFeature() + ". It looks like Father!");
                 pause(1500);
                 System.out.println("PRESS 1 to help Father, or PRESS 2 to leave him to his fate");
-                int userChoice7 = getChoice(1, 2, player.playerName + " I know that it's hard, but you must choose!", "PRESS 1 to help Father, or PRESS 2 to leave him to his fate");
+                int userChoice7 = getChoice(1, 2, player.getPlayerName() + " I know that it's hard, but you must choose!", "PRESS 1 to help Father, or PRESS 2 to leave him to his fate");
                 if(userChoice7 == 1)
                 {
-                    typeText(player.playerName + ": Father, come on, lets go, we don't have time");
-                    typeText("As soon as you touch " + player.fathersName + ", he transforms into the grotesque " + currentRoom.getDemon() + " demon and takes a large chunk out of your arm!");
+                    typeText(player.getPlayerName() + ": Father, come on, lets go, we don't have time");
+                    typeText("As soon as you touch " + player.getFathersName() + ", he transforms into the grotesque " + currentRoom.getDemon() + " demon and takes a large chunk out of your arm!");
                     player.moraleFatality();
-                    player.takeDamage(bigChange);
+                    player.takeDamage(stateChanges.getBigChange());
                     if(death()) return;
                     typeText("You don't know what hurts more, your arm or losing Father, but you must keep going.");
                     typeText("You hear a creepy cat-like purr further ahead");
@@ -302,11 +308,21 @@ public class HorrorGame
                 else if(userChoice7 == 2)
                 {
                     pause(1500);
-                    typeText("Well done, " + player.playerName + "You remembered that Mother already ate Father whole");
-                    player.getMorale(bigChange);
+                    typeText("Well done, " + player.getPlayerName() + "You remembered that Mother already ate Father whole");
+                    player.getMorale(stateChanges.getBigChange());
                     typeText("You hear a low-pitched purr further ahead");
                 }
             }
+            else
+            {
+                typeText("You run past a strange shadowy figure crouched tightly along the wall... smart move.");
+                typeText("You continue running until you spot a giant, furry bright pink tail wrap around the corner...");
+                pause(1000);
+                typeText(player.getPlayerName() + ": What the hell is that?!");
+                typeText("Oh, him? That's " + demons[1]);
+    
+            }
+
             
     }
     // Handles the sirFluffykins encounter with text-based escape choices
@@ -314,22 +330,22 @@ public class HorrorGame
     {
             typeText(currentRoom.getDemon() + ", a " + currentRoom.getFeature() + ", trips you over as you run past him");
             typeText(currentRoom.getDemon() + ": Aha, got you! You can't escape the Great " + currentRoom.getDemon() + "!");
-            player.takeDamage(tinyChange);
+            player.takeDamage(stateChanges.getTinyChange());
             if(death()) return;
-            System.out.println(player.playerName + ": Um, do you mind? That hurt...");
+            System.out.println(player.getPlayerName() + ": Um, do you mind? That hurt...");
             pause(1500);
-            typeText(currentRoom.getDemon() + " has climbed on top of you, " + player.playerName + ", will you TICKLE or DISTRACT him to escape?");
+            typeText(currentRoom.getDemon() + " has climbed on top of you, " + player.getPlayerName() + ", will you TICKLE or DISTRACT him to escape?");
             String userChoice8 = scanner.nextLine();
             while(!userChoice8.equalsIgnoreCase("tickle") && !userChoice8.equalsIgnoreCase("distract"))
             {
-                typeText(currentRoom.getDemon() + " is licking his lips, watching you hungrily... Check your spelling and make a choice, " + player.playerName);
+                typeText(currentRoom.getDemon() + " is licking his lips, watching you hungrily... Check your spelling and make a choice, " + player.getPlayerName());
                 pause(1500);
                 System.out.println("ENTER TICKLE or DISTRACT to proceed");
                 userChoice8 = scanner.nextLine();
             }
             if(userChoice8.equalsIgnoreCase("tickle"))
             {
-                typeText("You tickle " + currentRoom.getDemon() + "right underneath his " + currentRoom.getFeature() + " pits");
+                typeText("You tickle " + currentRoom.getDemon() + " right underneath his " + currentRoom.getFeature() + " pits");
                 typeText(currentRoom.getDemon() + ": HAHAHAHAHAH No- WAIT - Stop that, I say! HAHAHAHA Don't you know who I am?");
                 typeText(currentRoom.getDemon() + " was in such hysterical laughter, that he didn't notice you run away!");
                 pause(1500);
@@ -337,7 +353,7 @@ public class HorrorGame
             }
             else if(userChoice8.equalsIgnoreCase("distract"))
             {
-                typeText(player.playerName + ": Look over there, the REAL person playing this game is about to close the console!");
+                typeText(player.getPlayerName() + ": Look over there, the REAL person playing this game is about to close the console!");
                 typeText(currentRoom.getDemon() + ": Wait, not yet! You didn't even let me finish my evil monologue first!");
                 typeText("You take the chance while " + currentRoom.getDemon() + " is distracted and leg it");
                 pause(1500);
@@ -347,9 +363,9 @@ public class HorrorGame
     // Handles Decay Face enounter, juice consumption and front door escape choice 
     public static void decayFace(Room currentRoom)
     {
-        if(juice.collected)
+        if(juice.getCollected())
             {
-                typeText(player.playerName + " remember the delicious juice you stole from the fridge? CHUG IT");
+                typeText(player.getPlayerName() + " remember the delicious juice you stole from the fridge? CHUG IT");
                 juice.drink();
                 pause(1500);
                 typeText("You're totally pumped to kick some demon butt! Lets go!");
@@ -357,21 +373,21 @@ public class HorrorGame
             else
             {
                 typeText("Your throat feels scratchy and your blood sugar is low. If only you had grabbed that delicious " + currentRoom.getName() + " in time!");
-                player.takeDamage(smallChange);
+                player.takeDamage(stateChanges.getSmallChange());
                 pause(1500);
                 if(death()) return;
             }
         typeText("You stop cold in your tracks, a beautiful woman approaches you... She is " + currentRoom.getFeature() + " that covers her mouth");
         typeText("Beautiful Woman: Please excuse my scarf, I am just so cold");
         pause(1500);
-        typeText(player.playerName + ": We should't be here, we have to go!");
+        typeText(player.getPlayerName() + ": We should't be here, we have to go!");
         pause(1500);
-        typeText("Beautiful Woman: Wait, " + player.playerName + ", before we leave, please tell me, do I look pretty?");
+        typeText("Beautiful Woman: Wait, " + player.getPlayerName() + ", before we leave, please tell me, do I look pretty?");
         pause(1000);
         typeText("Wait a minute... How did she know your name?");
         pause(3000);
         System.out.println("PRESS 1 to tell the woman that she is pretty, or PRESS 2 to keep running");
-        int userChoice9 = getChoice(1, 2, "Don't keep the Lady waiting, " + player.playerName, "PRESS 1 to tell the woman that she is pretty, or PRESS 2 to ignore her");
+        int userChoice9 = getChoice(1, 2, "Don't keep the Lady waiting, " + player.getPlayerName(), "PRESS 1 to tell the woman that she is pretty, or PRESS 2 to ignore her");
         if(userChoice9 == 1)
         {
             typeText("The Beautiful Woman rips off her scarf to reveal a slashed, gory smile... ");
@@ -384,7 +400,7 @@ public class HorrorGame
         }
         else if(userChoice9 == 2)
         {
-            typeText( player.playerName + ": Something's fishy, and it isn't just your breath!");
+            typeText( player.getPlayerName() + ": Something's fishy, and it isn't just your breath!");
             typeText("Your suspicions are right! That beautiful woman is actually " + currentRoom.getDemon() + "!!!");
             typeText("You shove the demon aside with all of your strength and leap through the front door");
             pause(1500);
@@ -393,24 +409,24 @@ public class HorrorGame
     // Displays the surviving ending based on morale and whether Father is still alive
     public static void winnerWinner()
     {
-        if(player.morale>60 && player.fatherAlive == true)
+        if(player.getMorale()>60 && player.getFatherAlive() == true)
         {
             typeText("You look back inside the doorway to see " + demons[0] + ", " + demons[1] + ", " + demons[2] + " and Mother smiling and waving at you");
             typeText("Your spirit is so high that you won't let pesky demons keep you both apart");
-            typeText(player.playerName + ": " + player.fathersName + "? Dad?! PLEASE COME OUT, I NEED YOU" );
+            typeText(player.getPlayerName() + ": " + player.getFathersName() + "? Dad?! PLEASE COME OUT, I NEED YOU" );
             pause(3000);
-            typeText(player.fathersName + " leaps through the doorway, past the ruthless demons and crashes onto the grass right next to you");
-            player.getMorale(superChange);
+            typeText(player.getFathersName() + " leaps through the doorway, past the ruthless demons and crashes onto the grass right next to you");
+            player.getMorale(stateChanges.getSuperChange());
             typeText("You pull each other into a tearful embrace. You survived... together");
-            typeText("Congratulations, " + player.playerName + "! You survived the nightmare and saved half of your family, (sucks for Mom, though)");
-            fatherSaved = true;
+            typeText("Congratulations, " + player.getPlayerName() + "! You survived the nightmare and saved half of your family, (sucks for Mom, though)");
+            player.setFatherSaved(true);
 
         }
         else
         {
         typeText("You fall onto the grass in your garden, with a big THUD");
         typeText(demons[1] + ", " + demons[2] + ", " + demons[0] + " and Mother all smile and wave before the front door slams shut and your house burns down to a crisp");
-        typeText("Though you are sad that Father didn't make it, at least you're still living and breathing, " + player.playerName + ".");
+        typeText("Though you are sad that Father didn't make it, at least you're still living and breathing, " + player.getPlayerName() + ".");
         typeText("You'll probably need a lot of therapy though...");
         pause(1000);
         typeText("Congratulations... I think?");
@@ -420,15 +436,15 @@ public class HorrorGame
         System.out.println("====================================================");
         System.out.println("                   WINNING STATS                 ");
         System.out.println("====================================================");
-        System.out.println("                    Health: " +player.health);
-        System.out.println("                    Morale: " + player.morale);
-        System.out.println("                  Hits taken: " + player.hitsTaken);
-        System.out.println("              No. of juices chugged: " + juice.chugged);
-        System.out.println("                   Health boosts: " + player.healthBoosts);
-        System.out.println("                 Juice collected?: " + juice.collected);
-        System.out.println("                   Morale hits: " + player.moralePenalty);
-        System.out.println("                   Morale boosts: " + player.moraleBoosts);
-        System.out.println("                   Father saved?: " + fatherSaved);
+        System.out.println("                    Health: " +player.getHealth());
+        System.out.println("                    Morale: " + player.getMorale());
+        System.out.println("                  Hits taken: " + player.getHitsTaken());
+        System.out.println("              No. of juices chugged: " + juice.getChugged());
+        System.out.println("                   Health boosts: " + player.getHealthBoosts());
+        System.out.println("                 Juice collected?: " + juice.getCollected());
+        System.out.println("                   Morale hits: " + player.getMoralePenalty());
+        System.out.println("                   Morale boosts: " + player.getMoraleBoosts());
+        System.out.println("                   Father saved?: " + player.getFatherSaved());
         System.out.println("====================================================");
     }
     // This method is to insert a typewriter effect for the program resembling arcade-style horror text by printing text character by character.
@@ -493,26 +509,26 @@ public class HorrorGame
     }
     public static boolean death()
     {
-        if(player.health <=0)
+        if(player.getHealth() <=0)
         {
-            typeText(player.playerName + ", stay with me...");
-            typeText(player.playerName + "...?");
+            player.setAlive(false);
+            typeText(player.getPlayerName() + ", stay with me...");
+            typeText(player.getPlayerName() + "...?");
             pause(1500);
             typeText("GAME OVER");
             System.out.println("====================================================");
             System.out.println("                   AUTOPSY REPORT                   ");
             System.out.println("====================================================");
-            System.out.println("                    Health: " +player.health);
-            System.out.println("                    Morale: " + player.morale);
-            System.out.println("                  Hits taken: " + player.hitsTaken);
-            System.out.println("              No. of juices chugged: " + juice.chugged);
-            System.out.println("                   Health boosts: " + player.healthBoosts);
-            System.out.println("                 Juice collected?: " + juice.collected);
-            System.out.println("                   Morale hits: " + player.moralePenalty);
-            System.out.println("                   Morale boosts: " + player.moraleBoosts);
-            System.out.println("                   Father saved?: " + fatherSaved);
+            System.out.println("                    Health: " +player.getHealth());
+            System.out.println("                    Morale: " + player.getMorale());
+            System.out.println("                  Hits taken: " + player.getHitsTaken());
+            System.out.println("              No. of juices chugged: " + juice.getChugged());
+            System.out.println("                   Health boosts: " + player.getHealthBoosts());
+            System.out.println("                 Juice collected?: " + juice.getCollected());
+            System.out.println("                   Morale hits: " + player.getMoralePenalty());
+            System.out.println("                   Morale boosts: " + player.getMoraleBoosts());
+            System.out.println("                   Father saved?: " + player.getFatherSaved());
             System.out.println("====================================================");
-            player.alive = false;
             return true;
         }
         return false;

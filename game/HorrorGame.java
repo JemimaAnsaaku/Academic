@@ -8,6 +8,10 @@ import rooms.Room;
 import statechange.StateChanges;
 import juiceState.Juice;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+
 public class HorrorGame
 {
     static Scanner scanner = new Scanner(System.in);
@@ -407,10 +411,13 @@ public class HorrorGame
     // Displays the surviving ending based on morale and whether Father is still alive
     public static void winnerWinner()
     {
+        player.setHealth(80);
+        player.setMorale(70);
+        player.setFatherAlive(false);
         if(player.getMorale()>60 && player.getFatherAlive() == true)
         {
             typeText("You look back inside the doorway to see " + demons[0] + ", " + demons[1] + ", " + demons[2] + " and Mother smiling and waving at you");
-            typeText("Your spirit is so high that you won't let pesky demons keep you both apart");
+            typeText("Your spirit is so high that you won't let those pesky demons keep you apart from Father");
             typeText(player.getPlayerName() + ": " + player.getFathersName() + "? Dad?! PLEASE COME OUT, I NEED YOU" );
             pause(3000);
             typeText(player.getFathersName() + " leaps through the doorway, past the ruthless demons and crashes onto the grass right next to you");
@@ -444,6 +451,8 @@ public class HorrorGame
         System.out.println("                   Morale boosts: " + player.getMoraleBoosts());
         System.out.println("                   Father saved?: " + player.getFatherSaved());
         System.out.println("====================================================");
+    
+        horrorSongWinner();
     }
     // This method is to insert a typewriter effect for the program resembling arcade-style horror text by printing text character by character.
     public static void typeText(String message)
@@ -507,6 +516,7 @@ public class HorrorGame
     }
     public static boolean death()
     {
+        player.setMorale(30);
         if(player.getHealth() <=0)
         {
             player.setAlive(false);
@@ -527,9 +537,116 @@ public class HorrorGame
             System.out.println("                   Morale boosts: " + player.getMoraleBoosts());
             System.out.println("                   Father saved?: " + player.getFatherSaved());
             System.out.println("====================================================");
+            
+            horrorSongLoser();
+            
             return true;
         }
         return false;
     }
-
+    public static void horrorSongWinner()
+    {
+        String song;
+        if(player.getMorale() >= 80 && player.getFatherAlive())
+        {
+            song = "Mother turned into a demon but you had no fear, \n"
+            + "Childhood home transformed into hell, but you saved someone dear, \n"
+            + "Your bravery was outstanding in the face of deathly ghouls, \n"
+            + "Luckily father grabbed your uniform, you still need to go to school! \n";
+        }
+        else if(player.getHealth() >= 80 && !player.getFatherAlive())
+        {
+            song = "You looked out for yourself and I do not blame you \n"
+            + "You watched Mother eat Father, you did what you had to do \n"
+            + "Those demons may be tormenting him but at least you're out scott free \n"
+            + "You made very smart decisions, celebrate, you're very healthy! \n";
+        }
+        else if(juice.getCollected() == true)
+        {
+            song = "Refreshing, sweet and tangy, yes that juice packed a punch \n"
+            + "Gave you the strength to face those demons, its like you had a hunch \n"
+            + "That the liquid was important in this tricky game \n"
+            + "I'm very glad that you played with me, yes I'm glad you came \n";
+        }
+        else
+        {
+            song = "Your time here was pretty meh, sorta unremarkable \n"
+            + "You played the game safely from the moment you sat at the table \n"
+            + "But I still enjoyed your company, you're a pretty cool girl/guy \n"
+            + "Just remember not to panic if you see Mother from the corner of your eye \n";
+        }
+        saveHorrorSong("winner_song.txt", song);
+    }
+    public static void horrorSongLoser()
+    {
+        String song;
+        if(player.getMorale() < 30)
+        {
+            song = "You made a string of bad decisions, yes you could've done better \n"
+            + "Your confidence was low from the start, you were not a go-getter \n"
+            + "Perhaps you could have won, if you believed it in your heart \n"
+            + "I tried my best to be supportive, yes I played my part \n";
+        }
+        else if(juice.getCollected() != true)
+        {
+            song = "Why didn't you grab the juice when you had the chance? \n"
+            + "It could have saved you from your death, perhaps Mother's stare kept you in a trance \n"
+            + "And now we lay you to rest, know you're in a better place \n"
+            + "I will miss you now you're gone, I hope for better days \n";
+        }
+        else if(player.getHealthBoosts() > 3)
+        {
+            song = "It's pretty strange that you lost, you had plenty health boosts \n"
+            + "Did you fall for the demons' tricks or did you just have nothing to lose? \n"
+            + "Perhaps you need to recalibrate and go back to the drawing board \n"
+            + "You've got real potential to beat these demons, look at how good you scored! \n";
+        }
+        else
+        {
+            song = "A pretty unremarkable dealth, did you even try? \n"
+            + "Just went along with the flow, you're a safe kinda guy, \n"
+            + "But my game doesn't simply reward common sense, maybe thats a reflection of me \n"
+            + "My game rewards selflessness, violence and bravery \n";
+        }
+        saveHorrorSong("loser_song.txt", song);
+    }
+    public static void saveHorrorSong(String filename, String song)
+    {
+        FileWriter myWriter = null;
+        try
+        {
+            // create the file
+            File myFile = new File(filename);
+            if(myFile.createNewFile())
+            {
+                typeText("File created");
+            }
+            else
+            {
+                typeText("File already exists");
+            }
+            // write to the file
+            myWriter = new FileWriter(myFile);
+            myWriter.write(song);
+            System.out.println("Horror song saved to " + filename);
+        }
+        catch(IOException e)
+        {
+            System.out.println("Oh horror... an error occured while saving the file...");
+        }
+        finally
+        {
+            if(myWriter != null)
+            {
+                try
+                {
+                    myWriter.close();
+                }
+                catch(IOException e)
+                {
+                    System.out.println("The horror! An error occured while closing the file. ");
+                }
+            }
+        }
+    }
 }

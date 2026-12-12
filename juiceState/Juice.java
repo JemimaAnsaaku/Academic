@@ -1,7 +1,7 @@
 package juiceState;
 
 import game.HorrorGame;
-import StateChange.StateChanges;
+import statechange.StateChanges;
 
 public class Juice
 {
@@ -32,8 +32,8 @@ public class Juice
         HorrorGame.typeText("Glug, glug, glug, glug...");
         HorrorGame.typeText("BURP");
         HorrorGame.pause(2000);
-        HorrorGame.player.getHealth(stateChanges.getSuperChange());
-        HorrorGame.player.getMorale(stateChanges.getBigChange());
+        HorrorGame.player.addHealth(stateChanges.getSuperChange());
+        HorrorGame.player.addMorale(stateChanges.getBigChange());
         
     }
 }

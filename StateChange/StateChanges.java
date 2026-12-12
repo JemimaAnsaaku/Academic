@@ -1,4 +1,4 @@
-package StateChange;
+package statechange;
 
 public class StateChanges
 {

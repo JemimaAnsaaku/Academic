@@ -5,8 +5,8 @@ import java.util.Random;
 
 import characters.Player;
 import rooms.Room;
+import statechange.StateChanges;
 import juiceState.Juice;
-import StateChange.StateChanges;
 
 public class HorrorGame
 {
@@ -109,7 +109,7 @@ public class HorrorGame
         {
             typeText(currentRoom.getDemon() + " throws a kitchen knife at you, giving you a nasty gash on your arm");
             typeText(currentRoom.getDemon() +": Sorry, " + player.getPlayerName() + ", the knife slipped from my hands... HAHAHAHHAHAHA");
-            player.takeDamage(stateChanges.getBigChange());
+            player.takeDamage(stateChanges.getSmallChange());
             player.loseMorale(stateChanges.getSmallChange());
 
         }
@@ -117,7 +117,7 @@ public class HorrorGame
         {
             typeText("Father gives you a small, worried smile");
             typeText("You've always loved Father's smile, " + player.getPlayerName());
-            player.getMorale(stateChanges.getSmallChange());
+            player.addMorale(stateChanges.getSmallChange());
         }
     }
     // Handles the fridge/juice encounter and branching choices involving Mother and Father.
@@ -200,7 +200,7 @@ public class HorrorGame
             }
             else if(userChoice4 ==2 && player.getMorale()<50)
             {
-                typeText("I'm sorry, " + player.getPlayerName() + ", but you do not have enough morale to fight back!");
+                typeText("I'm sorry, " + player.getPlayerName() + ", but you do not have enough willpower to fight back, you freeze...");
                 pause(1500);
                 typeText(currentRoom.getDemon() + " doesn't hesitate like you...");
                 player.instantDeath();
@@ -260,21 +260,21 @@ public class HorrorGame
                 }
                 switch(hitChance)
                 {
+                    case 0:
                     case 1:
-                    case 4:
-                    case 7:
+                    case 2:
                         typeText("Get a move on couch potato, " + flyingObjects[i] + " nearly gives you a concussion!");
                         player.takeDamage(stateChanges.getSmallChange());
                         if(death()) return;
                         System.out.println("Aww man, that stings");
                         break;
                 
-                case 0:
-                case 2:
+                case 7:
                 case 8:
+                case 9:
                     typeText("Clean dodge, " + player.getPlayerName() + "! That's got you feeling energised. Bring it on invisible demons!");
-                    player.getHealth(stateChanges.getSmallChange());
-                    player.getMorale(stateChanges.getSmallChange());
+                    player.addHealth(stateChanges.getSmallChange());
+                    player.addMorale(stateChanges.getSmallChange());
                     break;
                 default:
                     typeText("woah, " + player.getPlayerName() + "! That was close... gulp");
@@ -309,7 +309,7 @@ public class HorrorGame
                 {
                     pause(1500);
                     typeText("Well done, " + player.getPlayerName() + "You remembered that Mother already ate Father whole");
-                    player.getMorale(stateChanges.getBigChange());
+                    player.addMorale(stateChanges.getBigChange());
                     typeText("You hear a low-pitched purr further ahead");
                 }
             }
@@ -321,9 +321,7 @@ public class HorrorGame
                 typeText(player.getPlayerName() + ": What the hell is that?!");
                 typeText("Oh, him? That's " + demons[1]);
     
-            }
-
-            
+            }      
     }
     // Handles the sirFluffykins encounter with text-based escape choices
     public static void sirFluffykins(Room currentRoom)
@@ -416,7 +414,7 @@ public class HorrorGame
             typeText(player.getPlayerName() + ": " + player.getFathersName() + "? Dad?! PLEASE COME OUT, I NEED YOU" );
             pause(3000);
             typeText(player.getFathersName() + " leaps through the doorway, past the ruthless demons and crashes onto the grass right next to you");
-            player.getMorale(stateChanges.getSuperChange());
+            player.addMorale(stateChanges.getSuperChange());
             typeText("You pull each other into a tearful embrace. You survived... together");
             typeText("Congratulations, " + player.getPlayerName() + "! You survived the nightmare and saved half of your family, (sucks for Mom, though)");
             player.setFatherSaved(true);

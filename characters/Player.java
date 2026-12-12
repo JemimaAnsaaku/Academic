@@ -131,7 +131,7 @@ public class Player
         hitsTaken++;
         System.out.println("Health -" + fatality + ": " + health);
     }
-    public void getHealth(int amount)
+    public void addHealth(int amount)
     {
         health += amount;
         if(health>100)
@@ -141,7 +141,7 @@ public class Player
         healthBoosts++;
         System.out.println("Health +" + amount + ": " + health);
     }
-    public void getMorale(int amount)
+    public void addMorale(int amount)
     {
         morale += amount;
         if(morale>100)

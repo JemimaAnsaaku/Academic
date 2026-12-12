@@ -516,7 +516,6 @@ public class HorrorGame
     }
     public static boolean death()
     {
-        player.setMorale(30);
         if(player.getHealth() <=0)
         {
             player.setAlive(false);

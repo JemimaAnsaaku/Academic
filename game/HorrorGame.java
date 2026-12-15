@@ -413,6 +413,7 @@ public class HorrorGame
         }
     }
     // Picks winning lyrics based on morale, health, Father's survival or juice, then writes to a file.
+    public static void winnerWinner()
     {
         player.setHealth(80);
         player.setMorale(70);

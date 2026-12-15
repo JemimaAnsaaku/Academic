@@ -247,7 +247,7 @@ public class HorrorGame
     {
         typeText(currentRoom.getName() + " is pitch black, but you still see " + currentRoom.getDemon() + " moving in the darkness... ");
         typeText("Leg it, " + player.getPlayerName() + "! " + currentRoom.getDemon() + "'s are lurking, and it isn't just Mother!");
-        typeText("You sprint down the hallway as  " + currentRoom.getFeature() + " are mysteriously hurled at you, at lightening speed");
+        typeText("You sprint down the hallway as  " + currentRoom.getFeature() + " are mysteriously hurled at you, at lightning speed");
         
         String[] flyingObjects = {"a shattered family portrait", "a football", "a furry slipper", "a hammer", "a toothbrush", "an ironing board", "a mobile phone", "a water bottle", "a toilet seat", "a mirror"};
             for(int i=0; i< flyingObjects.length;i++)
@@ -316,7 +316,7 @@ public class HorrorGame
                 else if(userChoice7 == 2)
                 {
                     pause(1500);
-                    typeText("Well done, " + player.getPlayerName() + "You remembered that Mother already ate Father whole");
+                    typeText("Well done, " + player.getPlayerName() + ", you remembered that Mother already ate Father whole");
                     player.addMorale(stateChanges.getBigChange());
                     typeText("You hear a low-pitched purr further ahead");
                 }

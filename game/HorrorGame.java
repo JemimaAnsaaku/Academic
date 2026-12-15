@@ -415,9 +415,6 @@ public class HorrorGame
     // Picks winning lyrics based on morale, health, Father's survival or juice, then writes to a file.
     public static void winnerWinner()
     {
-        player.setHealth(80);
-        player.setMorale(70);
-        player.setFatherAlive(false);
         if(player.getMorale()>60 && player.getFatherAlive() == true)
         {
             typeText("You look back inside the doorway to see " + demons[0] + ", " + demons[1] + ", " + demons[2] + " and Mother smiling and waving at you");

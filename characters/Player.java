@@ -1,11 +1,17 @@
 package characters;
 
 import game.HorrorGame;
-
+/*
+Stores and updates the player's identity, health, morale, run counters and survival flags 
+whilst using private fields to keep state controlled through getters, setters and stat-change methods.
+*/
 public class Player 
 {
+    // Character names entered by player
     private String playerName, mothersName, fathersName;
+    // Core survival stats, starting at 50, and event encounters.
     private int health = 50, morale = 50, hitsTaken =0, fatality = 0, healthBoosts = 0, moraleBoosts = 0, moralePenalty = 0;
+    // flags tracking player and Father survival/rescue outcomes.
     private boolean alive = true, fatherAlive = true, fatherSaved = false;
 
     public String getPlayerName()
@@ -113,7 +119,7 @@ public class Player
         this.fatherSaved = fatherSaved;
     }
 
-
+    // reduces health by amount, lower limit is 0, increments hit count and logs the change.
     public void takeDamage(int amount)
     {
         health -= amount;
@@ -124,6 +130,7 @@ public class Player
         hitsTaken++;
         System.out.println("Health -" + amount + ": " + health);
     }
+    // Drains remaining health to 0 as a fatal hit and increments hitsTaken.
     public void instantDeath()
     {
         fatality = health;
@@ -131,6 +138,7 @@ public class Player
         hitsTaken++;
         System.out.println("Health -" + fatality + ": " + health);
     }
+    // Increases health by amount, caps at 100 and increments healthBoosts.
     public void addHealth(int amount)
     {
         health += amount;
@@ -141,6 +149,7 @@ public class Player
         healthBoosts++;
         System.out.println("Health +" + amount + ": " + health);
     }
+    // Increases morale by amount, caps at 100 and increments moraleBoosts
     public void addMorale(int amount)
     {
         morale += amount;
@@ -152,6 +161,7 @@ public class Player
         HorrorGame.pause(1500);
         System.out.println("Morale +" + amount + ": " + morale);
     }
+    // Decreases morale by amount, lower limit is 0 and increments moralePenalty
     public void loseMorale(int amount)
     {
         morale -= amount;
@@ -163,6 +173,7 @@ public class Player
         HorrorGame.pause(1500);
         System.out.println("Morale -" + amount + ": " + morale);
     }
+    // Wipes out remaining morale to 0 as a morale-based fatality and increments moralePenalty.
     public void moraleFatality()
     {
         fatality = morale;

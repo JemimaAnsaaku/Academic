@@ -4,7 +4,12 @@ import characters.Player;
 import rooms.Room;
 import statechange.StateChanges;
 
+/* 
+Unit test runner for core game state and boundary logic, kept
+seperate from console Scanner prompts so checks run automatically.
+*/
 class GameUnitTest {
+    // tracks pass/fail counts across all test methods for the final summary output.
     static int passed = 0;
     static int failed = 0;
 

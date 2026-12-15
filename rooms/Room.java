@@ -1,5 +1,9 @@
 package rooms;
-
+/*
+Represents a room in the game and tracks its name, demon encounter and main event. Keeping 
+the fields private and using getters and setters prevents directly tampering with room data
+but also makes it easy to update or swap parts of a room later without rewriting the surrounding game logic.
+*/
 public class Room 
 {
     private String name;
@@ -15,6 +19,7 @@ public class Room
         this.demon = demon;
         this.feature = feature;
     }
+    // getters and setters keep room state controlled across the game.
     public String getName()
     {
         return this.name;

@@ -12,6 +12,10 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
+/*
+Main controller for the console horror game loop, room encounters, choice validation,
+stat/outcome summaries and end of run song file generation.
+*/
 public class HorrorGame
 {
     static Scanner scanner = new Scanner(System.in);
@@ -408,8 +412,7 @@ public class HorrorGame
             pause(1500);
         }
     }
-    // Displays the surviving ending based on morale and whether Father is still alive
-    public static void winnerWinner()
+    // Picks winning lyrics based on morale, health, Father's survival or juice, then writes to a file.
     {
         player.setHealth(80);
         player.setMorale(70);
@@ -471,6 +474,7 @@ public class HorrorGame
             Thread.currentThread().interrupt();
         }
     }
+    // this method is to insert a pausing effect for console text to build suspense
     public static void pause(int milliseconds)
     {
         try
@@ -514,6 +518,7 @@ public class HorrorGame
         }
         return choice;
     }
+    // method runs the death sequence and stops the game when it is called.
     public static boolean death()
     {
         if(player.getHealth() <=0)
@@ -576,6 +581,7 @@ public class HorrorGame
         }
         saveHorrorSong("winner_song.txt", song);
     }
+    // Picks losing lyrics based on low morale, missed juice or extra health boosts, then writes to file.
     public static void horrorSongLoser()
     {
         String song;

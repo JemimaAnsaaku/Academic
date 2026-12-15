@@ -37,8 +37,8 @@ Handles finding and drinking juice (juice.drink()) to adjust health and morale.
 - test
 
 ## Testing
-- Written Test Plan: Covers positive, boundary, and negative test cases (TC-001 through TC-044) with test steps, expected results, status, and recorded actual outcomes (including the documented failure on TC-029 in winnerWinner()).
+- Written Test Plan: Covers the positive, boundary, and negative test cases (TC-001 through TC-044) with test steps, expected results, status, and recorded actual outcomes (including the documented failure on TC-029 in winnerWinner()).
 - Automated Test Class: Java test class using check(...) assertions to verify key method logic and boundaries without Scanner prompts.
 
 ## How to Run
-Run the `HorrorGame` class and follow the instructions shown in the console.
+Run the HorrorGame class and follow the instructions shown in the console.
